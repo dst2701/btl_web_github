@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Sneaker Hub</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card" role="main">
+      <h1 class="auth-title">SIGN UP</h1>
+      <p class="auth-sub">Tạo tài khoản mới (mặc định role <b>customer</b>).</p>
+
+      <!--
+        THYMELEAF BACKEND NOTES:
+        - action="/signup" tạo customer mới.
+        - input names (th:field) gồm: username, password, fullName, phone
+      -->
+      <form th:action="@{/signup}" th:object="${form}" method="post">
+
+        <!-- Global (form-level) errors MUST be inside a form th:object context -->
+        <div class="alert" th:if="${#fields.hasGlobalErrors()}">
+          <div th:each="e : ${#fields.globalErrors()}" th:text="${e}">Error</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="username">Username</label>
+          <input class="input" id="username" type="text" th:field="*{username}" placeholder="Choose a username" autocomplete="username" required />
+          <div class="helper" th:if="${#fields.hasErrors('username')}" style="color: rgba(255,59,48,.95);">
+            <span th:errors="*{username}"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <div style="position: relative;">
+            <input class="input" id="password" type="password" th:field="*{password}" placeholder="Create a password" autocomplete="new-password" required style="padding-right: 40px;" />
+            <button type="button" onclick="togglePasswordVisibility()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(232,241,239,.65); cursor: pointer; padding: 0;">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div class="helper" th:if="${#fields.hasErrors('password')}" style="color: rgba(255,59,48,.95);">
+            <span th:errors="*{password}"></span>
+          </div>
+        </div>
+
+        <script>
+          function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passwordInput.type === 'password') {
+              passwordInput.type = 'text';
+              eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            } else {
+              passwordInput.type = 'password';
+              eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            }
+          }
+        </script>
+
+        <div class="field">
+          <label class="label" for="fullName">Full Name</label>
+          <input class="input" id="fullName" type="text" th:field="*{fullName}" placeholder="Your full name" required />
+          <div class="helper" th:if="${#fields.hasErrors('fullName')}" style="color: rgba(255,59,48,.95);">
+            <span th:errors="*{fullName}"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="phone">Phone Number</label>
+          <input class="input" id="phone" type="text" th:field="*{phone}" placeholder="Phone (optional)" />
+          <div class="helper" th:if="${#fields.hasErrors('phone')}" style="color: rgba(255,59,48,.95);">
+            <span th:errors="*{phone}"></span>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <button class="btn btn-lime" type="submit" style="width:100%; padding: 1.05rem 1.2rem; border-radius: 1.2rem; font-size: 1.05rem;">CREATE ACCOUNT</button>
+        </div>
+
+        <div class="helper">
+          <span>Đã có tài khoản?</span>
+          <a th:href="@{/login}" style="color: rgba(140,198,63,.95); font-weight: 900;">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+

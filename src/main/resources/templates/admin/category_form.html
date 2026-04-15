@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Category Form | Sneaker Hub Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <style>
+        .form-panel { background: rgba(255,255,255,.02); border: 1px solid rgba(232,241,239,.10); border-radius: 12px; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: rgba(232,241,239,.8); }
+        .form-control { width: 100%; border: 1px solid rgba(232,241,239,.18); border-radius: 8px; padding: 10px; background: rgba(0,0,0,.15); color: #e8f1ef; }
+    </style>
+</head>
+<body>
+<div th:replace="~{admin/fragments/navbar :: navbar}"></div>
+
+<main class="container" style="margin-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 class="section-title">Save Category</h1>
+        <a th:href="@{/admin/categories}" class="btn">Cancel</a>
+    </div>
+
+    <div class="form-panel" style="margin-top:20px;">
+        <form th:action="${category.id == null ? '/admin/categories/new' : '/admin/categories/' + category.id + '/edit'}" method="post" th:object="${category}">
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" class="form-control" th:field="*{name}" required />
+            </div>
+            <div class="input-group">
+                <label>Description</label>
+                <textarea class="form-control" th:field="*{description}" rows="4"></textarea>
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <button type="submit" class="btn btn-lime" style="font-size: 1.1em; padding: 12px 30px;">Save Category</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
+

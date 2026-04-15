@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Sneaker Hub</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar(${currentUser}, ${cartCount})}"></div>
+
+<main class="profile-wrap">
+  <div class="container">
+    <h1 class="section-title" style="margin-top:0;">Checkout</h1>
+
+    <div class="profile-card">
+      <p style="margin-top:0; color: rgba(232,241,239,.75);">
+        Please check your selected sneakers.
+      </p>
+
+      <div style="display:grid; gap: 12px;">
+        <div th:each="it : ${items}" style="display:grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px; border: 1px solid rgba(232,241,239,.10); border-radius: 18px; background: rgba(255,255,255,.02);">
+          <div class="product-img" style="border-radius: 14px; overflow:hidden;">
+            <img th:src="${it.imageUrl}" th:alt="${it.name}" alt="Shoe" />
+          </div>
+
+          <div style="display:flex; flex-direction: column; gap: 8px;">
+            <div style="display:flex; justify-content: space-between; gap: 12px; align-items:flex-start;">
+              <div>
+                <div class="product-name" th:text="${it.name}">Product</div>
+                <div style="color: rgba(232,241,239,.7); font-size: .95rem;" th:if="${it.color != null || it.size != null}">
+                  <span th:if="${it.color != null}">Color: <b th:text="${it.color}">Black</b></span>
+                  <span th:if="${it.size != null}" style="margin-left: 10px;">Size: <b th:text="${it.size}">40</b></span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color: rgba(232,241,239,.75);">SL: <b th:text="${it.quantity}">1</b></div>
+                <div style="font-weight: 1000; margin-top: 4px;">
+                  <span th:text="${#numbers.formatDecimal(it.lineTotal, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content: space-between; gap: 12px; align-items:center;">
+              <div style="color: rgba(232,241,239,.75);">
+                Đơn giá: <b><span th:text="${#numbers.formatDecimal(it.unitPrice, 0, 'POINT', 0, 'COMMA')}">0</span> đ</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content: space-between; align-items:center; gap: 12px; padding: 16px 10px 4px; border-top: 1px solid rgba(232,241,239,.10); margin-top: 16px;">
+        <div style="color: rgba(232,241,239,.75);">Tổng cộng</div>
+        <div style="font-size: 1.2rem; font-weight: 1000;">
+          <span th:text="${#numbers.formatDecimal(totalAmount, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; display:flex; gap: 10px; justify-content:flex-end; flex-wrap:wrap;">
+        <a class="btn" th:href="@{/customer/cart}">Back to Cart</a>
+
+        <form th:action="@{/customer/checkout}" method="post" style="margin:0;">
+          <input type="hidden" name="variantIds" th:value="${variantIds}" />
+          <button class="btn btn-lime" type="submit">Pay Now</button>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

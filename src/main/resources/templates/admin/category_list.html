@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories | Sneaker Hub Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div th:replace="~{admin/fragments/navbar :: navbar}"></div>
+
+<main class="container" style="margin-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 class="section-title">Categories Management</h1>
+        <a th:href="@{/admin/categories/new}" class="btn btn-lime">Add Category</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <table style="width: 100%; border-collapse: collapse; background: #1a2221; border-radius:1rem; overflow:hidden; margin-top:20px;">
+        <thead style="background: rgba(232,241,239,0.05); text-align: left;">
+        <tr>
+            <th style="padding: 1rem;">ID</th>
+            <th style="padding: 1rem;">Name</th>
+            <th style="padding: 1rem;">Description</th>
+            <th style="padding: 1rem;">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat : ${categories}" style="border-bottom: 1px solid rgba(232,241,239,0.05);">
+            <td style="padding: 1rem;" th:text="${cat.id}">1</td>
+            <td style="padding: 1rem;" th:text="${cat.name}">Name</td>
+            <td style="padding: 1rem;" th:text="${cat.description}">Desc</td>
+            <td style="padding: 1rem;">
+                <a th:href="@{/admin/categories/{id}/edit(id=${cat.id})}" class="btn" style="padding: 5px 10px; margin-right: 5px;">Edit</a>
+                <form th:action="@{/admin/categories/delete}" method="post" style="display:inline;" onsubmit="return confirm('Delete this category?');">
+                    <input type="hidden" name="id" th:value="${cat.id}" />
+                    <button type="submit" class="btn" style="background: #ff3b30; border:none; padding: 5px 10px;">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

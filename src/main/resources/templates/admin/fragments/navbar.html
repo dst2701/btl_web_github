@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar" style="background: #121a19; border-bottom: 1px solid rgba(232,241,239,.10);">
+    <div class="container">
+        <div class="navbar-inner">
+            <a class="brand" th:href="@{/admin/home}"><span>ADMIN HUB</span></a>
+
+            <div class="nav-links">
+                <a th:href="@{/admin/home}">Dashboard</a>
+                <a th:href="@{/admin/products}">Products</a>
+                <a th:href="@{/admin/categories}">Categories</a>
+                <a th:href="@{/admin/orders}">Orders</a>
+            </div>
+
+            <div class="nav-right">
+                <div class="dropdown">
+                    <button type="button" class="icon-btn" style="padding:0;">
+                        <div class="avatar" th:text="${currentUser != null ? #strings.substring(currentUser.username,0,1).toUpperCase() : 'A'}">A</div>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a th:href="@{/admin/profile}">Profile</a>
+                        <a th:href="@{/logout}">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

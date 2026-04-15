@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar" th:fragment="navbar(currentUser, cartCount)">
+  <div class="container">
+    <div class="navbar-inner">
+      <a class="brand" th:href="@{/customer/home}"><span>SNEAKER HUB</span></a>
+
+      <div class="nav-links" aria-label="Primary">
+        <a th:href="@{/customer/home}">Home</a>
+        <a th:href="@{/customer/shop}">Shop</a>
+        <a th:href="@{/customer/sale}">Sale</a>
+        <a th:href="@{/customer/orders}">Orders History</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="icon-btn" th:href="@{/customer/cart}" aria-label="Cart">
+          <!-- simple cart icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7 7h14l-1.5 8.5a2 2 0 0 1-2 1.5H9a2 2 0 0 1-2-1.6L5 2H2" stroke="rgba(232,241,239,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="rgba(232,241,239,.9)"/>
+          </svg>
+          <span class="badge" th:text="${cartCount != null ? cartCount : 0}">0</span>
+        </a>
+
+        <div class="dropdown" aria-label="User menu">
+          <button type="button" class="icon-btn" style="padding:0;">
+            <div class="avatar" th:text="${currentUser != null ? #strings.substring(currentUser.username,0,1).toUpperCase() : 'U'}">U</div>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a th:href="@{/customer/profile}">Profile</a>
+            <a th:href="@{/logout}">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

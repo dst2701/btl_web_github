@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | Sneaker Hub Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div th:replace="~{admin/fragments/navbar :: navbar}"></div>
+
+<main class="container" style="margin-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 class="section-title">Products Management</h1>
+        <a th:href="@{/admin/products/new}" class="btn btn-lime">Add Product</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="grid-4" style="margin-top:20px; padding-bottom: 2rem;">
+        <div class="product-card" th:each="p : ${products}">
+            <div class="product-img" style="position: relative;">
+                <span th:if="${p.status.name() != 'active'}" style="position: absolute; top: 10px; right: 10px; background: rgba(255,59,48,0.9); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; z-index: 10;">Hidden</span>
+                <div th:if="${p.imageUrl != null && !#strings.isEmpty(p.imageUrl)}">
+                    <img th:src="${p.imageUrl}" th:alt="${p.name}" style="width: 100%; height: 220px; object-fit: cover;" />
+                </div>
+                <div th:if="${p.imageUrl == null || #strings.isEmpty(p.imageUrl)}" style="height: 220px; display:flex; align-items:center; justify-content:center; color: rgba(232,241,239,.65); background: rgba(255,255,255,.03);">
+                    No Image
+                </div>
+            </div>
+            <div class="product-body" style="padding: 15px;">
+                <div class="product-name" style="font-weight: 600; font-size: 1.1em; color: var(--lime); margin-bottom: 8px;" th:text="${p.name}">Product Name</div>
+                <div class="product-price" style="margin-bottom: 5px; color: #fff;">
+                    <span th:text="${#numbers.formatDecimal(p.basePrice, 0, 'POINT', 0, 'COMMA')}">2,900,000</span> đ
+                </div>
+                <div style="color: rgba(232,241,239,.7); font-size: 0.9em; margin-bottom: 15px;" th:text="${p.category != null ? p.category.name : '-'}">-</div>
+
+                <div style="display: flex; gap: 10px;">
+                    <a th:href="@{/admin/products/{id}/edit(id=${p.id})}" class="btn" style="flex:1; text-align:center; padding: 8px 0; font-size: 0.9em;">Edit</a>
+                    <form th:action="@{/admin/products/delete}" method="post" style="flex:1;" onsubmit="return confirm('Hide this product?');" th:if="${p.status.name() == 'active'}">
+                        <input type="hidden" name="id" th:value="${p.id}" />
+                        <button type="submit" class="btn" style="width:100%; padding: 8px 0; font-size: 0.9em; background: #ff3b30; border: none;">Hide</button>
+                    </form>
+                    <button class="btn" th:if="${p.status.name() != 'active'}" style="flex:1; padding: 8px 0; font-size: 0.9em; background: #666; border: none; cursor: not-allowed;" disabled>Hidden</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

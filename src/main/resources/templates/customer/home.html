@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Sneaker Hub</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+  <div th:replace="~{fragments/navbar :: navbar(${currentUser}, ${cartCount})}"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card hero-left">
+            <div class="hero-kicker">Streetwear • Dark Mode</div>
+            <h1 class="hero-title">Step into the
+              <span style="color: var(--lime);">Hype</span>
+            </h1>
+            <p class="hero-desc">Săn những đôi sneakers đang hot. Mix & match theo phong cách đường phố. Giá tốt, hàng chuẩn.</p>
+
+            <!-- Search bar (no JS): redirects to Shop with q param -->
+            <form th:action="@{/customer/shop}" method="get" style="margin-top: 14px; display:flex; gap: 10px; flex-wrap:wrap;">
+              <input class="input" type="text" name="q" placeholder="Search sneakers..." autocomplete="off"
+                     style="flex: 1 1 260px; border: 1px solid rgba(232,241,239,.18); border-radius: 16px; padding: 12px 14px; background: rgba(0,0,0,.15); color: #e8f1ef;" />
+              <button class="btn btn-lime" type="submit" style="min-width: 140px;">Search</button>
+            </form>
+
+            <div style="margin-top: 12px;">
+              <a class="btn btn-lime" th:href="@{/customer/shop}">Shop Now</a>
+            </div>
+          </div>
+
+          <div class="hero-card hero-right"
+               style="background-image:url('https://images.unsplash.com/photo-1528701800489-20be3c1ea9b4?q=80&w=1400');">
+          </div>
+        </div>
+
+        <h2 id="trending" class="section-title">Trending Now</h2>
+
+        <div class="grid-4">
+          <div class="product-card" th:each="p : ${trendingProducts}">
+            <div class="product-img">
+              <a th:href="@{/customer/products/{id}(id=${p.id})}" style="display:block;">
+                <img th:if="${p.primaryImageUrl != null && !#strings.isEmpty(p.primaryImageUrl)}" th:src="${p.primaryImageUrl}" th:alt="${p.name}" alt="Shoe" />
+                <div th:if="${p.primaryImageUrl == null || #strings.isEmpty(p.primaryImageUrl)}" style="height: 220px; display:flex; align-items:center; justify-content:center; color: rgba(232,241,239,.65); background: rgba(255,255,255,.03);">
+                  No Image
+                </div>
+              </a>
+            </div>
+            <div class="product-body">
+              <div class="product-name" th:text="${p.name}">Product name</div>
+              <div class="product-price">
+                <span th:text="${#numbers.formatDecimal(p.basePrice, 0, 'POINT', 0, 'COMMA')}">2,900,000</span> đ
+              </div>
+              <div class="product-actions">
+                <a class="btn btn-lime" th:href="@{/customer/products/{id}(id=${p.id})}" style="display:block; width:100%; text-align:center;">Choose size &amp; color</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- fallback UI if DB returns empty -->
+          <div class="product-card" th:if="${#lists.isEmpty(trendingProducts)}">
+            <div class="product-body">
+              <div class="product-name">No products yet</div>
+              <div class="product-price">Please import sample data.</div>
+              <div class="product-actions">
+                <a class="btn btn-lime" th:href="@{/customer/home}" style="width:100%;">Refresh</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
+

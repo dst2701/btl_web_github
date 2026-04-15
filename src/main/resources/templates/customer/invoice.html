@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="'Invoice #' + ${order.id} + ' | Sneaker Hub'">Invoice | Sneaker Hub</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar(${currentUser}, ${cartCount})}"></div>
+
+<main class="profile-wrap">
+  <div class="container">
+
+    <div style="display:flex; justify-content: space-between; align-items:center; gap: 12px; flex-wrap:wrap;">
+      <h1 class="section-title" style="margin-top:0;">INVOICE</h1>
+      <div style="display:flex; gap: 10px; flex-wrap:wrap; justify-content:flex-end;">
+        <a class="btn btn-lime" th:href="@{/customer/orders/{id}/invoice.pdf(id=${order.id})}">Export PDF</a>
+        <a class="btn" th:href="@{/customer/orders}">Back to History</a>
+      </div>
+    </div>
+
+    <div class="profile-card" style="padding: 22px;">
+
+      <div style="display:flex; justify-content: space-between; gap: 18px; flex-wrap:wrap; align-items:flex-start;">
+        <div>
+          <div style="font-weight:1000; font-size: 1.1rem;">Sneaker Hub</div>
+          <div style="color: rgba(232,241,239,.75); margin-top:6px; line-height:1.5;" th:if="${order.user != null}">
+            <span th:text="'Customer: ' + (${order.customerName} != null ? ${order.customerName} : ${order.user.username})">Customer</span>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <div style="font-weight:1000; font-size: 1.3rem;">INVOICE</div>
+          <div style="color: rgba(232,241,239,.75); margin-top:6px;">
+            # INV-<span th:text="${#numbers.formatInteger(order.id, 5)}">00001</span>
+          </div>
+          <div style="margin-top: 10px;">
+            <div style="color: rgba(232,241,239,.75);">Total</div>
+            <div style="font-size: 1.5rem; font-weight: 1000;">
+              <span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content: space-between; gap: 18px; flex-wrap:wrap; margin-top: 22px;">
+        <div style="min-width: 280px;" th:if="${order.customerName != null || order.shippingAddress != null || order.phoneNumber != null}">
+          <div style="color: rgba(232,241,239,.75);">Customer Details</div>
+          <div style="font-weight: 1000; margin-top: 8px;" th:if="${order.customerName != null}" th:text="${order.customerName}">Customer</div>
+          <div style="color: rgba(232,241,239,.75); margin-top:6px; line-height:1.5;">
+            <div th:if="${order.shippingAddress != null}">
+              <span th:text="${order.shippingAddress}">address</span>
+            </div>
+            <div th:if="${order.phoneNumber != null}">
+              <span th:text="${order.phoneNumber}">phone</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:right; min-width: 220px;">
+          <div style="color: rgba(232,241,239,.75);">Order Date:</div>
+          <div style="font-weight:1000;" th:text="${order.orderDate}">date</div>
+          <div style="margin-top: 10px; color: rgba(232,241,239,.75);">Status:</div>
+          <div style="font-weight:1000;" th:text="${order.status}">pending</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px; overflow:auto; border: 1px solid rgba(232,241,239,.10); border-radius: 18px;">
+        <table style="width:100%; border-collapse: collapse; min-width: 680px;">
+          <thead>
+          <tr style="background: rgba(140,198,63,.18);">
+            <th style="text-align:left; padding: 12px 14px;">#</th>
+            <th style="text-align:left; padding: 12px 14px;">Product</th>
+            <th style="text-align:right; padding: 12px 14px;">Qty</th>
+            <th style="text-align:right; padding: 12px 14px;">Unit Price</th>
+            <th style="text-align:right; padding: 12px 14px;">Amount</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="it, st : ${items}" style="border-top: 1px solid rgba(232,241,239,.10);">
+            <td style="padding: 12px 14px; color: rgba(232,241,239,.8);" th:text="${st.count}">1</td>
+            <td style="padding: 12px 14px;">
+              <div style="display:flex; gap: 12px; align-items:center;">
+                <div style="width:54px; height:54px; border-radius: 14px; overflow:hidden; background: rgba(255,255,255,.05); flex: 0 0 auto;" th:if="${it.imageUrl != null && !#strings.isEmpty(it.imageUrl)}">
+                  <img th:src="${it.imageUrl}" alt="" style="width:100%; height:100%; object-fit:cover; display:block;"/>
+                </div>
+                <div>
+                  <div style="font-weight:1000;" th:text="${it.name}">Name</div>
+                  <div style="color: rgba(232,241,239,.7); font-size: .95rem;" th:if="${it.color != null || it.size != null}">
+                    <span th:if="${it.color != null}">Color: <b th:text="${it.color}">Black</b></span>
+                    <span th:if="${it.size != null}" style="margin-left: 10px;">Size: <b th:text="${it.size}">40</b></span>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td style="padding: 12px 14px; text-align:right;" th:text="${it.quantity}">1</td>
+            <td style="padding: 12px 14px; text-align:right;">
+              <span th:text="${#numbers.formatDecimal(it.unitPrice, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+            </td>
+            <td style="padding: 12px 14px; text-align:right; font-weight:1000;">
+              <span th:text="${#numbers.formatDecimal(it.lineTotal, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top: 18px;">
+        <div style="min-width: 320px;">
+          <div style="display:flex; justify-content: space-between; padding: 12px 0; font-weight:1000; font-size: 1.1rem; border-top: 1px solid rgba(232,241,239,.10);">
+            <div>Grand Total</div>
+            <div><span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'POINT', 0, 'COMMA')}">0</span> đ</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

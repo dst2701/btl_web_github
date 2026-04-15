@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Sneaker Hub</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+<nav class="navbar" style="background: #121a19; border-bottom: 1px solid rgba(232,241,239,.10);">
+  <div class="container">
+    <div class="navbar-inner">
+      <a class="brand" th:href="@{/admin/home}"><span>ADMIN HUB</span></a>
+
+      <div class="nav-links">
+        <a th:href="@{/admin/home}">Dashboard</a>
+        <a th:href="@{/admin/products}">Products</a>
+        <a th:href="@{/admin/categories}">Categories</a>
+        <a th:href="@{/admin/orders}">Orders</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="dropdown">
+          <button type="button" class="icon-btn" style="padding:0;">
+            <div class="avatar" th:text="${currentUser != null ? #strings.substring(currentUser.username,0,1).toUpperCase() : 'A'}">A</div>
+          </button>
+          <div class="dropdown-menu">
+            <a th:href="@{/admin/profile}">Profile</a>
+            <a th:href="@{/logout}">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="profile-wrap">
+  <div class="container">
+    <h1 class="section-title" style="margin-top:0;">Dashboard Overview</h1>
+
+    <div class="grid-4">
+      <div class="profile-card" style="padding: 20px; text-align: center;">
+        <div style="font-size: 2rem; font-weight: 900; color: var(--lime);" th:text="${stats.totalProducts}">0</div>
+        <div style="color: rgba(232,241,239,.7);">Total Products</div>
+      </div>
+
+      <div class="profile-card" style="padding: 20px; text-align: center;">
+        <div style="font-size: 2rem; font-weight: 900; color: var(--lime);" th:text="${stats.totalOrders}">0</div>
+        <div style="color: rgba(232,241,239,.7);">Total Orders</div>
+      </div>
+
+      <div class="profile-card" style="padding: 20px; text-align: center;">
+        <div style="font-size: 2rem; font-weight: 900; color: var(--lime);" th:text="${stats.totalCustomers}">0</div>
+        <div style="color: rgba(232,241,239,.7);">Total Customers</div>
+      </div>
+
+      <div class="profile-card" style="padding: 20px; text-align: center;">
+        <div style="font-size: 2rem; font-weight: 900; color: var(--lime);" th:text="${stats.pendingOrders}">0</div>
+        <div style="color: rgba(232,241,239,.7);">Pending Orders</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <div class="profile-card" style="padding: 20px;">
+        <h2 style="margin: 0; margin-bottom: 20px;">Quick Actions</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="btn btn-lime" th:href="@{/admin/products/new}">+ Add New Product</a>
+          <a class="btn" th:href="@{/admin/categories/new}">+ Add Category</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

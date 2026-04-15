@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="'Invoice #' + ${order.id}">Invoice</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+
+    body {
+      font-family: DejaVu Sans, Arial, sans-serif;
+      font-size: 12px;
+      color: #0a1110;
+      line-height: 1.45;
+    }
+
+    .header {
+      display: table;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .header .left, .header .right {
+      display: table-cell;
+      vertical-align: top;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .muted { color: #4a5250; }
+
+    .invoice-title {
+      font-size: 20px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .invoice-no {
+      text-align: right;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .box {
+      border: 1px solid #d7dedc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e3e9e7;
+    }
+
+    th {
+      background: #f2f5f4;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    td.num, th.num { text-align: right; }
+
+    .total-row {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f1ef;
+      border: 1px solid #d7dedc;
+      font-weight: 700;
+    }
+
+    .img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      border: 1px solid #d7dedc;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .img img { width: 46px; height: 46px; object-fit: cover; }
+
+    .product-name { font-weight: 800; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="left">
+    <div class="brand">SNEAKER HUB</div>
+    <div class="muted" th:if="${order.user != null}">
+      <span th:text="'Customer: ' + (${order.customerName} != null ? ${order.customerName} : ${order.user.username})">Customer</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="invoice-title">INVOICE</div>
+    <div class="invoice-no"># INV-<span th:text="${#numbers.formatInteger(order.id, 5)}">00001</span></div>
+    <div style="margin-top: 6px; text-align:right;" class="muted">
+      <span>Status: </span><span class="badge" th:text="${order.status}">pending</span>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <div class="muted">Date: <b th:text="${order.orderDate}">date</b></div>
+  <div th:if="${order.phoneNumber != null}" class="muted">Phone: <b th:text="${order.phoneNumber}">phone</b></div>
+  <div th:if="${order.shippingAddress != null}" class="muted">Address: <b th:text="${order.shippingAddress}">address</b></div>
+</div>
+
+<table>
+  <thead>
+  <tr>
+    <th style="width: 52px;">#</th>
+    <th>Product</th>
+    <th class="num" style="width: 70px;">Qty</th>
+    <th class="num" style="width: 120px;">Unit Price</th>
+    <th class="num" style="width: 140px;">Amount</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="it, st : ${items}">
+    <td th:text="${st.count}">1</td>
+    <td>
+      <span class="img" th:if="${it.imageUrl != null && !#strings.isEmpty(it.imageUrl)}">
+        <img th:src="${it.imageUrl}" alt="" />
+      </span>
+      <span class="product-name" th:text="${it.name}">Product</span>
+      <span class="muted" th:if="${it.color != null || it.size != null}">
+        (<span th:if="${it.color != null}">Color: <span th:text="${it.color}">Black</span></span>
+        <span th:if="${it.size != null}">, Size: <span th:text="${it.size}">40</span></span>)
+      </span>
+    </td>
+    <td class="num" th:text="${it.quantity}">1</td>
+    <td class="num"><span th:text="${#numbers.formatDecimal(it.unitPrice, 0, 'POINT', 0, 'COMMA')}">0</span> đ</td>
+    <td class="num"><span th:text="${#numbers.formatDecimal(it.lineTotal, 0, 'POINT', 0, 'COMMA')}">0</span> đ</td>
+  </tr>
+  </tbody>
+</table>
+
+<table style="margin-top: 8px;">
+  <tbody>
+  <tr>
+    <td style="border-bottom: none;"></td>
+    <td class="num total-row" style="border-bottom: none;">Total</td>
+    <td class="num total-row" style="border-bottom: none; width: 140px;">
+      <span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'POINT', 0, 'COMMA')}">0</span> đ
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
+
